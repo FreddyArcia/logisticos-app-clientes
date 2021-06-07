@@ -1,0 +1,85 @@
+{
+  "_from": "react-native-smooth-swipe-list",
+  "_id": "react-native-smooth-swipe-list@1.4.7",
+  "_inBundle": false,
+  "_integrity": "sha512-pciXmmEI/jTZd401B3I98rIL38uhuG640eg/1EW6FKKA3sfKwQ29RPN0q645mQuIoJ67lciDNcgnM1HRzXF5xA==",
+  "_location": "/react-native-smooth-swipe-list",
+  "_phantomChildren": {},
+  "_requested": {
+    "type": "tag",
+    "registry": true,
+    "raw": "react-native-smooth-swipe-list",
+    "name": "react-native-smooth-swipe-list",
+    "escapedName": "react-native-smooth-swipe-list",
+    "rawSpec": "",
+    "saveSpec": null,
+    "fetchSpec": "latest"
+  },
+  "_requiredBy": [
+    "#USER",
+    "/"
+  ],
+  "_resolved": "https://registry.npmjs.org/react-native-smooth-swipe-list/-/react-native-smooth-swipe-list-1.4.7.tgz",
+  "_shasum": "ff8729f637fb13e2ed684e3f2b64e6da3f6f1709",
+  "_spec": "react-native-smooth-swipe-list",
+  "_where": "C:\\Users\\joseb\\OneDrive\\Desktop\\Mine\\creartemarket-tripulacion",
+  "author": {
+    "name": "Andrew Grewell",
+    "email": "andrew.grewell@provatahealth.com"
+  },
+  "bugs": {
+    "url": "https://github.com/ProvataHealth/react-native-smooth-swipe-list/issues"
+  },
+  "bundleDependencies": false,
+  "dependencies": {
+    "create-react-class": "^15.6.3",
+    "lodash": "^4.17.4",
+    "prop-types": "^15.6.0",
+    "react-addons-shallow-compare": "^15.6.2"
+  },
+  "deprecated": false,
+  "description": "A swipe-able `ListView` component modeled after the list view in the iOS Mail app.",
+  "devDependencies": {
+    "babel-jest": "^22.1.0",
+    "babel-preset-react-native": "^4.0.0",
+    "jest": "^22.1.4",
+    "react-test-renderer": "^16.2.0"
+  },
+  "homepage": "https://github.com/ProvataHealth/react-native-smooth-swipe-list#readme",
+  "jest": {
+    "preset": "react-native",
+    "testPathIgnorePatterns": [
+      "<rootDir>/node_modules/",
+      "<rootDir>/Example/"
+    ]
+  },
+  "keywords": [
+    "react-native",
+    "react",
+    "react-component",
+    "swipe",
+    "swipe list",
+    "SwipeList",
+    "swipeable list",
+    "ios",
+    "android",
+    "native swipe list"
+  ],
+  "license": "MIT",
+  "main": "index",
+  "name": "react-native-smooth-swipe-list",
+  "peerDependencies": {
+    "react": "16.2.0",
+    "react-native": "0.47.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ProvataHealth/react-native-smooth-swipe-list.git"
+  },
+  "scripts": {
+    "clean": "rm -rf $TMPDIR/react-* && watchman watch-del-all && npm cache clean",
+    "start": "node node_modules/react-native/local-cli/cli.js start",
+    "test": "jest"
+  },
+  "version": "1.4.7"
+}

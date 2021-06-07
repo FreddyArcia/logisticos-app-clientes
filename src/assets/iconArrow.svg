@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 104 104"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:url(#Degradado_sin_nombre_7);}.cls-3{fill:url(#Degradado_sin_nombre_7-2);}.cls-4{fill:url(#Degradado_sin_nombre_7-3);}</style>
+
+<linearGradient id="Degradado_sin_nombre_7" x1="-3210.88" y1="-1315.44" x2="-3207.61" y2="-1315.44" gradientTransform="translate(3240.33 1374.46)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#61ce70"/><stop offset="1" stop-color="#89ca49"/></linearGradient>
+
+<linearGradient id="Degradado_sin_nombre_7-2" x1="3292.45" y1="-1299.55" x2="3295.73" y2="-1299.55" gradientTransform="translate(-3263.01 1344.52)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#61ce70"/><stop offset="1" stop-color="#89ca49"/></linearGradient>
+
+<linearGradient id="Degradado_sin_nombre_7-3" x1="22.42" y1="52" x2="81.58" y2="52" gradientTransform="translate(0 104) rotate(-90)" xlink:href="#Degradado_sin_nombre_7" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#61ce70"/><stop offset="1" stop-color="#89ca49"/></linearGradient>
+
+
+</defs><title>iconArrow</title><g id="Capa_2" data-name="Capa 2"><g id="content"><circle class="cls-1" cx="52" cy="52" r="52"/><rect class="cls-2" x="29.44" y="47.45" width="3.27" height="23.15" rx="1.64" transform="translate(-32.63 39.27) rotate(-45)"/><rect class="cls-3" x="29.44" y="33.39" width="3.27" height="23.15" rx="1.64" transform="translate(40.9 -8.81) rotate(45)"/><rect class="cls-4" x="50.36" y="22.42" width="3.27" height="59.16" rx="1.64" transform="translate(104 0) rotate(90)"/></g></g></svg>

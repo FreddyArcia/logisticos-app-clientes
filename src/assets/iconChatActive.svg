@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 73.76 59.16"><defs><style>.cls-1{fill:url(#Degradado_sin_nombre_53);}.cls-2{fill:url(#Degradado_sin_nombre_53-2);}</style>
+
+<linearGradient id="Degradado_sin_nombre_53" x1="15.37" y1="23.43" x2="73.76" y2="23.43" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff643c"/><stop offset="1" stop-color="#fa0"/></linearGradient>
+<linearGradient id="Degradado_sin_nombre_53-2" x1="0" y1="35.73" x2="56.86" y2="35.73"  gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#ff643c"/><stop offset="1" stop-color="#fa0"/>
+</linearGradient>
+</defs><title>iconChatActive</title>
+
+
+<g id="Capa_2" data-name="Capa 2">
+<g id="content">
+<path class="cls-1" d="M59.93,22.28a3.84,3.84,0,1,1,3.84-3.84,3.86,3.86,0,0,1-3.84,3.84Zm-15.37,0a3.84,3.84,0,1,1,3.84-3.84,3.86,3.86,0,0,1-3.84,3.84Zm-15.36,0A3.84,3.84,0,1,1,33,18.44a3.84,3.84,0,0,1-3.84,3.84ZM69.15,0H20a4.61,4.61,0,0,0-4.61,4.61V32.27A4.61,4.61,0,0,0,20,36.88H49.37l11.09,9.61A1.53,1.53,0,0,0,63,45.33V36.88h6.15a4.62,4.62,0,0,0,4.61-4.61V4.61A4.62,4.62,0,0,0,69.15,0Z"/>
+
+<path class="cls-2" d="M12.29,59.16a1.52,1.52,0,0,1-1.53-1.53V49.17H4.61A4.61,4.61,0,0,1,0,44.56V16.9a4.62,4.62,0,0,1,4.61-4.61h6.91a1.54,1.54,0,1,1,0,3.08H4.61A1.54,1.54,0,0,0,3.07,16.9V44.56A1.54,1.54,0,0,0,4.61,46.1h7.68a1.54,1.54,0,0,1,1.54,1.54v6.62l9-7.78a1.56,1.56,0,0,1,1-.38h31.5a1.54,1.54,0,1,1,0,3.07H24.39L13.3,58.79a1.55,1.55,0,0,1-1,.37Z"/>
+</g>
+</g>
+
+</svg>

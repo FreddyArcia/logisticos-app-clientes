@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "602698029764",
+    "project_id": "customer-1774c",
+    "storage_bucket": "customer-1774c.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:602698029764:android:58f1db166406670c4a0791",
+        "android_client_info": {
+          "package_name": "com.myroutetrackingcustomer.co"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "602698029764-o7nipgab6ios3bqjje2bqq6ib3ikvlbv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPe_T0wqHjpVQug-Vdq7Fe0Qfsilr3qwU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "602698029764-o7nipgab6ios3bqjje2bqq6ib3ikvlbv.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 104 104">
+   <defs>
+   <style>.cls-1{fill:#fff;}.cls-2{fill:url(#Degradado_sin_nombre_7);}.cls-3{fill:url(#Degradado_sin_nombre_7-2);}</style>
+
+   <linearGradient id="Degradado_sin_nombre_7" x1="50.36" y1="52" x2="53.63" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#61ce70"/><stop offset="1" stop-color="#89ca49"/></linearGradient>
+
+   <linearGradient  id="Degradado_sin_nombre_7-2" x1="22.42" y1="52" x2="81.58" y2="52" gradientTransform="translate(0 104) rotate(-90)"  gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#61ce70"/><stop offset="1" stop-color="#89ca49"/></linearGradient>
+
+
+
+
+   </defs><title>iconPus</title><g id="Capa_2" data-name="Capa 2"><g id="content"><circle class="cls-1" cx="52" cy="52" r="52"/><rect class="cls-2" x="50.36" y="22.42" width="3.27" height="59.16" rx="1.64"/><rect class="cls-3" x="50.36" y="22.42" width="3.27" height="59.16" rx="1.64" transform="translate(104 0) rotate(90)"/></g></g></svg>
