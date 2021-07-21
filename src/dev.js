@@ -1392,6 +1392,16 @@ const DevApp = (props) => {
                 setOrders(orderResponse.data);
                 setIsValidatingInspection(false);
 
+                if(screen == 'route-detail') {
+                    let routeExists = orderResponse.data.find(ord => ord.id == selectedRoute.id);
+
+                    if(routeExists) {
+                        setSelectedRoute({
+                            ...routeExists
+                        });
+                    }
+                }
+
                 return orderResponse.data;
             } catch (error) {
                 setIsValidatingInspection(false);
@@ -1866,13 +1876,15 @@ const DevApp = (props) => {
             let data = notification?.request?.content?.data;
             console.log(data);
             if(data?.type == 'refresh-incidence') { 
+                onRefreshOrders().then();
                 onRefreshIncidence().then();
-             }   
-             if(data?.type == 'refresh-orders') { 
+            }   
+            if(data?.type == 'refresh-orders') { 
                 onRefreshOrders().then();
-             }   
-             if(data?.type == 'refresh-incidences') {
+            }   
+            if(data?.type == 'refresh-incidences') {
                 onRefreshOrders().then();
+                onRefreshIncidence().then();
             }
         }
     

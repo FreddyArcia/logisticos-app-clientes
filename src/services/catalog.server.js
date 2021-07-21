@@ -51,10 +51,10 @@ const prompt = (message, {onDone, onCancel}) => {
 }
 
 const getUserData = async () => {
-    await AsyncStorage.setItem('@UserData', JSON.stringify({
-        tokenAPI: '$2y$10$exI5G3goL4kYNmjOQXUXW.IFMf3e4hVBvS1bvZr4xuCQLa3ZMLApS',
-        token: '$2y$10$HgwB9iF28F9NZe8PT8Cbo.or0wHXXs1MZ.LhN3pb6O1sIsftQNlPW'
-    }))
+    // await AsyncStorage.setItem('@UserData', JSON.stringify({
+    //     tokenAPI: '$2y$10$exI5G3goL4kYNmjOQXUXW.IFMf3e4hVBvS1bvZr4xuCQLa3ZMLApS',
+    //     token: '$2y$10$HgwB9iF28F9NZe8PT8Cbo.or0wHXXs1MZ.LhN3pb6O1sIsftQNlPW'
+    // }))
 
     const data = await AsyncStorage
                         .getItem('@UserData');
