@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import * as FileSystem from 'expo-file-system';
 import { Alert  } from 'react-native';
 
-const host = "https://staging.myroutetracking.com";
+const host = "https://dev.myroutetracking.com";
 
 const error = (message) => {
     Alert.alert('Error', message, [
@@ -51,7 +51,12 @@ const prompt = (message, {onDone, onCancel}) => {
 }
 
 const getUserData = async () => {
-   const data = await AsyncStorage
+    await AsyncStorage.setItem('@UserData', JSON.stringify({
+        tokenAPI: '$2y$10$exI5G3goL4kYNmjOQXUXW.IFMf3e4hVBvS1bvZr4xuCQLa3ZMLApS',
+        token: '$2y$10$HgwB9iF28F9NZe8PT8Cbo.or0wHXXs1MZ.LhN3pb6O1sIsftQNlPW'
+    }))
+
+    const data = await AsyncStorage
                         .getItem('@UserData');
 
     return data && JSON.parse(data);
@@ -1024,6 +1029,107 @@ const onChangePassword = async (data) => {
     }
 }
 
+
+
+const onGetOrders = async(data) => {
+
+    try {
+        const userData = await getUserData();
+
+        if(!userData) {
+            return {
+                error : 'No está autenticado',
+                code : 'NOT_AUTHENTICATED',
+                notAuthenticated: true
+            };
+        }
+        const { tokenAPI, token } = userData;
+
+        let response = await fetch(`${host}/api/binnacle/current/orders?rowsPerPage=500`, {
+            method: 'GET',
+            headers: {
+                'Content-Type' : 'application/json',
+                'X-TOKEN-API': tokenAPI,
+                'X-KEY': token
+            }
+        });
+    
+        let jsonResponse = await response.json();
+
+        if(jsonResponse && jsonResponse.length > 0) {
+            return await mapError(jsonResponse[0]);
+        } else {
+
+            
+            return {
+                ...jsonResponse,
+                data: jsonResponse.data.map(item => {
+                    let userCode = item.user?.code;
+                    let companyName = item.user?.companyName;
+                    let customerName = item.user?.person?.name;
+                    let risks = item.bitacora?.risks?.reduce((carryRisk, nextRisk, indexRisk) => {
+                        if(indexRisk > 0) {
+                            return carryRisk + `, ${nextRisk.risk_type?.name}`;
+                        } else {
+                            return carryRisk + nextRisk.risk_type?.name
+                        }
+                        
+                    }, '');
+                    let riskPrevention = item.bitacora?.risks?.reduce((carryRisk, nextRisk, indexRisk) => {
+                        if(indexRisk > 0) {
+                            return carryRisk + `\n${nextRisk.risk_type?.action}`;
+                        } else {
+                            return carryRisk + nextRisk.risk_type?.action
+                        }
+
+                    }, '');
+                    let address = '';
+
+                    if(item.address) {
+                        address = item.address.value;
+
+                        if(address && item.address.municipality) {
+                            if(item.address.municipality.name) {
+                                address += ', ' + item.address.municipality.name;
+                            }
+                         
+                            if(item.address.municipality.department) {
+                                address += ', ' + item.address.municipality.department.name;
+                            }
+                        }
+                    }
+
+                    return {
+                        id: item.id,
+                        chatroomId: item.chatroom_id,
+                        code: item.id,
+                        order: item.position,
+                        incidences: item.insidence_type_details,
+                        userCode: userCode || '',
+                        companyName: companyName || '',
+                        risk: risks || '',
+                        riskPrevention: riskPrevention,
+                        name: customerName || '',
+                        address: address || '',
+                        status: item.statusId,
+                        hasAvailableSurvey: item.hasAvailableSurvey,
+                        uiOrder: ((item.statusId == 6 ? 60000000000000000 : 0) + item.position),
+                        products: item.products?.map(product => ({
+                            id: product.id,
+                            name: product.name,
+                            quantity: product.pivot.amount
+                        }))
+                        
+                    }
+                })
+            }
+        }
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
 export default {
     onChangePassword,
     onValidateCustomerId,
@@ -1048,5 +1154,6 @@ export default {
     onCheckAvailableSurvey,
     onGetFeatures,
     onGetUserData,
+    onGetOrders,
     alert: { error, success, prompt, info }
 }

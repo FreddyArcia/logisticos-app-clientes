@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'; 
-import { View, StatusBar, Alert, Dimensions, Pressable, Platform, ActivityIndicator  } from 'react-native';
+import { View, StatusBar, Alert, Dimensions, Pressable, Platform, ActivityIndicator, FlatList  } from 'react-native';
 import CircleButton from '_atoms/circle-button/index';
 import HeaderButton from '_atoms/header-button/index';
 import TopRoundedView from '_atoms/top-rounded-view/index';
@@ -13,6 +13,32 @@ import RouteList from '_atoms/route-draggable-list/index';
 import Dialog from "react-native-dialog";
 import Services from '_services/catalog';
 import IssuesComponent from '_pages/issue';
+
+const formatNumber = (number, template = "000") => {
+    const stringNumber = number.toString();
+    return template.substr(0, template.length - stringNumber.length) + stringNumber;
+}
+
+const PromptComponent = (props) => {
+    const [text, setText] = useState('');
+  
+    return (
+      <View>
+        <Dialog.Container visible={props.visible}>
+          <Dialog.Title>{props.title}</Dialog.Title>
+          <Dialog.Description>
+            { props.description}
+          </Dialog.Description>
+          <Dialog.Input onChangeText={(text) => setText(text)} value={text} keyboardType='numeric' />
+          <Dialog.Button label="Cancelar" onPress={props.onCancel} />
+          <Dialog.Button label="Guardar" onPress={() => {
+              setText('');
+              props.onSave(text);
+          }} />
+        </Dialog.Container>
+    </View>
+    )
+}
 
 
 const HeaderActionButton = (props) => {
@@ -51,7 +77,7 @@ const TopContent = (props) => {
                             regular
                             center
                         >
-                            <Heading size={3} black center>CÓDIGO: </Heading> { selectedRoute.code }
+                            <Heading size={3} black center>CÓDIGO: </Heading> { selectedRoute.userCode || 'N/A' }
                         </Heading>
                         <Small
                             size={2}
@@ -71,132 +97,54 @@ const TopContent = (props) => {
                     </>
                 )
             }
+            {
+                !props.issueOpen &&  !selectedRoute && (
+                    <>
+                        <Heading
+                            customStyle={`
+                                margin-top: auto;
+                            `}
+                            size={3}
+                            black
+                            center
+                        >
+                            MIS PEDIDOS
+                        </Heading>
+                    </>       
+                )
+            }
         </>
     )
 }
 
 const BottomContent = (props) => {
     const window = Dimensions.get('window');
-    const width = window.width; 
+    const width = window.width;
     const selectedRoute = props.selectedRoute;
+    const onPress = props.onPress;
+    const onView = props.onView;
+    const onChangePosition = props.onChangePosition;
+    const sortedItems = props.sortedItems;
 
     return (
         <View
             style={{
                 justifyContent: 'center',
                 alignItems: 'center',
-                paddingHorizontal: selectedRoute ? 55 : 15
+                paddingHorizontal: selectedRoute ? 0 : 15,
+               
             }}
-        >   
+        >         
             {
-                selectedRoute && (
-                    <View
-                        style={{
-                            paddingBottom: 40,
-                            paddingTop: 120 + ((259 * width) / 1016) - ((Platform.OS === 'ios') ? 0 : StatusBar.currentHeight),
-                            height: '100%',
-                            width: '100%',
-                            justifyContent: 'center'
-                        }}
-                    >
-                        
-                        <View
-                            style={{
-                                flexDirection: 'row',
-                                alignItems: 'center'
-                            }}
-                        >
-                        <Small
-                                size={1}
-                                medium
-                                customStyle={`
-                                    margin-right: 5px;
-                                `}
-                            >
-                                <Small bold size={1}>Estado:</Small> { selectedRoute.status == 2 ? 'Inactivo' : 
-                                                                        selectedRoute.status == 1 ? 'Activo' :
-                                                                        selectedRoute.status == 4 ? 'En proceso' :
-                                                                        selectedRoute.status == 6 ? 'Entregado' :
-                                'No asignado'}
-                            </Small>  
-                        </View>
-                        <View
-                            style={{
-                                flexDirection: 'row',
-                                alignItems: 'center',
-                                marginTop: 10
-                            }}
-                        >
-                        <Small
-                                size={2}
-                                medium
-                                customStyle={`
-                                    margin-right: 5px;
-                                    opacity: 0.7;
-                                `}
-                            >
-                                <Small bold size={2}>Riesgo:</Small> { selectedRoute.risk || 'Ninguno asignado' }
-                            </Small>  
-                        </View>
-                        <View
-                            style={{
-                                flexDirection: 'row',
-                                alignItems: 'center',
-                            }}
-                        >
-                        <Small
-                                size={2}
-                                medium
-                                customStyle={`
-                                    margin-right: 5px;
-                                    opacity: 0.7;
-                                `}
-                            >
-                                <Small bold size={2}>Prevención del riesgo:</Small> { selectedRoute.riskPrevention || 'Ninguna'}
-                            </Small>  
-                        </View>
-                        <View
-                            style={{
-                                flexDirection: 'row',
-                                alignItems: 'center',
-                                marginTop: 15
-                            }}
-                        >
-                        <Small
-                                size={1}
-                                medium
-                                customStyle={`
-                                    margin-right: 5px;
-                                `}
-                            >
-                                <Small bold size={1}>Productos</Small>
-                            </Small>  
-                        </View>
-                        <View
-                            style={{
-                                flexDirection: 'row',
-                                alignItems: 'center',
-                                marginTop: 10
-                            }}
-                        >
-                            <Sheet 
-                                columns={[
-                                    {
-                                        key: 'name',
-                                        display: 'Nombre'
-                                    },
-                                    {
-                                        key: 'quantity',
-                                        display: 'Cantidad'
-                                    }
-                                ]}
-                                items={selectedRoute.products}
-                            />
-                        </View>
-
-                    </View>
+                !selectedRoute && sortedItems && (
+                    <RouteList
+                        onChangePosition={onChangePosition}
+                        onPress={onPress}
+                        onView={onView}
+                        items={sortedItems}
+                    />
                 )
-            }           
+            }            
         </View>
     );
 }
@@ -213,13 +161,8 @@ const MemoizedBottomContent = React.memo(BottomContent, (prev, next) => {
         }
     } else {
         if(prev.selectedRoute) {
-            // Not re render
+            // Re render
             return false;
-        } else {
-            if(prev.sortedItems == next.sortedItems) {
-                // Not re render
-                return true;
-            } 
         }
 
     }
@@ -238,7 +181,7 @@ const ActionBar = (props) => {
             }}
         >
             {
-                !props.incidence && (
+                (
                     <HeaderButton
                         onPress={props.issueOpen ? props.onCloseIssue : props.onOpenIssue}
                         customStyle={`
@@ -249,27 +192,13 @@ const ActionBar = (props) => {
                     />
                 )
             }
-            {
-                props.incidence && (
-                    <Pressable
-                        onPress={props.onChat}
-                        style={{
-                            marginRight: 15,
-                            marginLeft: props.incidence ? 'auto' : 0
-                        }}
-                    >
-                    <Icon 
-                        icon="chat"
-                        height={30}
-                        width={30}
-                    />
-                    </Pressable>
-                )
-            }
 
 
             <Pressable
                 onPress={props.onOpenMenu}
+                style={{
+                    marginLeft: 'auto'
+                }}
             >
             <Icon 
                 icon="ellipsis"
@@ -286,11 +215,21 @@ const useConfig = (props) => {
     const setIssueOpen = props.setIssueOpen;
     const setScreen = props.setScreen;
     const setPrevScreen = props.setPrevScreen;
+    const screen = props.screen;
+    const prevScreen = props.prevScreen;
+
+
     const selectedRoute = props.selectedRoute;
     const setSelectedRoute = props.setSelectedRoute;
+    const selectedItem = props.selectedItem;
+    const setSelectedItem = props.setSelectedItem;
+    const isDialogVisible = props.isDialogVisible;
+    const setisDialogVisible = props.setisDialogVisible;
 
     const issues = props.issues;
     const setIssues = props.setIssues;
+    const orders = props.orders;
+    const setOrders = props.setOrders;
 
 
     const onGetIncidenceTypes = async (parentId = null) => {
@@ -321,9 +260,10 @@ const useConfig = (props) => {
     const onInit = async () => {
         try {
             setSelectedRoute(null);
+            setSelectedItem(null);
             
             props.setBottomContentIsLoading(true);
-            const orderResponse = await Services.onGetCurrentOrder();
+            const orderResponse = await Services.onGetOrders();
 
             if(orderResponse.error) {
                 props.setBottomContentIsLoading(false);
@@ -331,7 +271,7 @@ const useConfig = (props) => {
                 return;
             }
     
-            setSelectedRoute(orderResponse);
+            setOrders(orderResponse.data);
             props.setBottomContentIsLoading(false);
         } catch(error) {
             props.setBottomContentIsLoading(false);
@@ -339,6 +279,42 @@ const useConfig = (props) => {
             Services.alert.error('¡Ups! error de servidor, por favor contacte a soporte.');
         }
     }
+
+    const onChangeStatus = async (order, newStatus) => {
+        try {
+            props.setOrderIsChangingStatus(true);
+            const changeStatusResponse = await Services.onChangeOrderStatus({
+                body: {
+                    statusId: newStatus
+                }
+            }, order.id);
+    
+            if(changeStatusResponse.error) {
+                props.setOrderIsChangingStatus(false);
+                Services.alert.error(changeStatusResponse.error);
+                return;
+            }
+    
+            setOrders(orders.map(subOrder => {
+                if(subOrder.id == order.id) {
+                    subOrder.status = newStatus;
+                    return subOrder;
+                } else {
+                    return subOrder;
+                }
+            }));
+            setSelectedRoute({
+                ...order,
+                status: newStatus
+            });
+            props.setOrderIsChangingStatus(false);
+        } catch(error) {
+            props.setOrderIsChangingStatus(false);
+            console.log(error);
+            Services.alert.error('¡Ups! error de servidor, por favor contacte a soporte.');
+        }
+
+    };
 
     useEffect(() => {
         if(props.isActive) {
@@ -356,13 +332,17 @@ const useConfig = (props) => {
 
     const onChat = () => {
         setSelectedRoute(null);
+        setSelectedItem(null);
+        setOrders(null);
         setPrevScreen('route');
         setScreen('chat');
     };
 
     const onBack = () => {
         setSelectedRoute(null);
-        setScreen('route');
+        setSelectedItem(null);
+        setOrders(null);
+        setScreen('home');
     };
 
     useEffect(() => {
@@ -373,8 +353,96 @@ const useConfig = (props) => {
         }
     }, [issueOpen]);  
 
+
+
+
+    const sortedItems = orders?.sort((a, b) => a.order - b.order);
+    // const sortedItems = orders;
+ 
+    const onPress = (item) => {
+      props.setOrderChatroom(item);
+      setPrevScreen('route');
+      setScreen('chat')
+    }
+
+    const onView = (item, index) => {
+       setSelectedRoute({ ...item, displayOrder: index } );
+       setPrevScreen('route');
+       setScreen('route-detail');
+    }
+
+    const onChangePosition = (item, newPosition) => {
+        console.log(item, newPosition);
+        const oldPosition = item.order;
+        const newItems = [];
+
+        Services.onChangeOrderPosition({
+            body: {
+                id: item.id,
+                position: newPosition
+            }
+        })
+        .then((orderPositionResponse) => { return true; })
+        .catch((err) => console.log(err));
+
+        sortedItems.forEach((sortedItem, sortedItemIndex) => {
+            if(sortedItem.id == item.id) {
+              newItems.push({
+                ...sortedItem,
+                order: +newPosition
+              });
+            } else {
+              if(newPosition >= sortedItem.order && sortedItem.order > oldPosition) {
+                newItems.push({
+                  ...sortedItem,
+                  order: sortedItem.order - 1
+                });
+              } else if(newPosition <= sortedItem.order && sortedItem.order < oldPosition) {
+                newItems.push({
+                  ...sortedItem,
+                  order: sortedItem.order + 1
+                });
+              } else {
+                newItems.push({
+                    ...sortedItem
+                });
+              }
+            }
+        });
+    
+        setOrders(newItems);
+        setSelectedItem(null);
+
+        if(selectedRoute) {
+            setSelectedRoute({
+                ...selectedRoute,
+                order: +newPosition
+            });
+        }
+    }
+
+    const onSave = (text) => {
+        if(!Number.isNaN(text) && Number.isInteger(+text) && text > 0 && text <= orders.length ) {
+            onChangePosition(selectedItem, orders[text].order);
+            setisDialogVisible(false);
+        } else {
+            Alert.alert('Necesitar ingresar un posición válida');
+        }
+    }
+
+    const onCancel = () => setisDialogVisible(false);
+
     return {
         bottomFadeOut: !selectedRoute,
+        prompt: (
+            <PromptComponent
+                onCancel={onCancel}
+                onSave={onSave}
+                visible={isDialogVisible}
+                title="Alerta"
+                description="Ingrese la nueva posición"
+            />
+        ),
         actionButton: null,
         topContent: (
             <TopContent 
@@ -400,8 +468,13 @@ const useConfig = (props) => {
                 />
             </View>
         ) : (
-            <MemoizedBottomContent       
+            <BottomContent       
                 {...props} 
+                onChangePosition={onChangePosition}
+                onPress={onPress}
+                onView={onView}
+                onChangeStatus={onChangeStatus}
+                sortedItems={sortedItems}
                 selectedRoute={selectedRoute}
             />
         ),
@@ -417,9 +490,6 @@ const useConfig = (props) => {
             <HeaderActionButton
                 onBack={onBack}
                 onCloseIssue={onCloseIssue}
-                onPress={selectedRoute ? () => {
-                    setSelectedRoute(null);
-                }: null}
                 {...props}
             />
         ) : null,

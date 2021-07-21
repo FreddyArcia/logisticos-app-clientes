@@ -24,6 +24,7 @@ import LabeledInput from '_atoms/labeled-input/index';
 import Icon from '_atoms/icon/index';
 import CircleButton from '_atoms/circle-button/index';
 import useRouteConfig from '_pages/route/index';
+import useRouteDetailConfig from '_pages/route-detail/index';
 import useSurveyConfig from '_pages/survey/index';
 import useChatConfig from '_pages/new-chat/index';
 import Services from '_services/catalog';
@@ -915,24 +916,6 @@ const EmptyScreenActionBar = (props) => {
                 minHeight: 40
             }}
         >
-                    {
-                        props.hasAvailableSurvey && (
-                            <Pressable
-                                onPress={props.onSurvey}
-                                style={{
-                                    marginLeft: 'auto',
-                                    marginRight: 15,
-                                }}
-                            >
-                            <Icon 
-                                icon="survey"
-                                height={30}
-                                width={30}
-                            />
-                            </Pressable>
-                        )
-                    }
-
                     <Pressable
                         onPress={props.onOpenMenu}
                         style={{
@@ -1182,9 +1165,11 @@ const useIssuesData = () => {
 
 const DevApp = (props) => {
     const [ hasAvailableSurvey, setHasAvailableSurvey ] = useState(false);
+    const [ user, setUser ] = useState(null);
     const [ incidence, setIncidence ] = useState(null);
     const [ prevScreen, setPrevScreen ] = useState(null);
     const [ screen, setScreen ] = useState(null);
+    const [ orders, setOrders ] = useState(null);
     const [ isReady, setIsReady ] = useState(false);
     const [ isMenuOpen, setIsMenuOpen ] = useState(false); 
     const [ issueOpen, setIssueOpen ] = useState(false);
@@ -1206,6 +1191,7 @@ const DevApp = (props) => {
     const [ isCheckingForUpdates, setIsCheckingForUpdates ] = useState(true);
     const [ featuresHasBeenLoaded, setFeaturesHasBeenLoaded ] = useState(false);
     const [ features, setFeatures ] = useState(null);
+    const [ orderChatroom, setOrderChatroom ] = useState(null);
 
     // Login Data
     const [ loginIsLoading, setLoginIsLoading ] = useState(false);
@@ -1304,10 +1290,12 @@ const DevApp = (props) => {
                 return;
             } 
             
+            setUser(loginResponse);
             checkDefaultPasswordAsync();
-            const orderResponse = await Services.onGetCurrentOrder(loginResponse);
-            console.log(orderResponse, 'onLoging');
-            if(orderResponse.notFound) {
+
+            const orderResponse = await Services.onGetOrders();
+
+            if(orderResponse.notFound || !orderResponse.data || orderResponse.data.length < 1) {
                 setScreen('empty');
                 setIsReady(true);
                 setIsAuthenticated(true);
@@ -1327,20 +1315,10 @@ const DevApp = (props) => {
                 Services.alert.error(orderResponse.error);
                 return;
             }
-
-            
-            const incidenceResponse = await Services.onGetCurrentIncidence();
-
-            if(!incidenceResponse.error) {
-                setIncidence(incidenceResponse);
-            } else {
-                setIncidence(null); 
-            }
-
     
             setLoginIsLoading(false);
             setIsAuthenticated(true);
-            setSelectedRoute(orderResponse);
+            setOrders(orderResponse.data);
             setScreen('route');
         } catch(error) {
             setLoginIsLoading(false);
@@ -1354,6 +1332,7 @@ const DevApp = (props) => {
         Services.alert.prompt('¿Deseas cerrar sesión?', {
             onDone: () => {
                 AsyncStorage.removeItem('@UserData').then(() => {
+                    setUser(null);
                     setScreen('login');
                     setIsAuthenticated(false);
                     setIsMenuOpen(false);
@@ -1387,15 +1366,6 @@ const DevApp = (props) => {
                     setMessages(messagesResponse.data);    
                     setIsValidatingInspection(false); 
                 }
-
-                const incidenceResponse = await Services.onGetCurrentIncidence();
-                console.log(incidenceResponse);
-    
-                if(!incidenceResponse.error) {
-                    setIncidence(incidenceResponse);
-                } else {
-                    setIncidence(null); 
-                }
     
     
             } catch (error) {
@@ -1410,43 +1380,67 @@ const DevApp = (props) => {
     const onRefreshOrders = async() => {
         if(isAuthenticated) {
             try {
-                const orderResponse = await Services.onGetCurrentOrder();
+                setIsValidatingInspection(true);
+                const orderResponse = await Services.onGetOrders();
 
-                if(orderResponse.notFound) {
-                    setScreen('empty');
-                    setIsReady(true);
-                    setIsAuthenticated(true);
-                    setSelectedRoute(null);
-                    setIncidence(null);
-                    setLoginIsLoading(false);
-                    return;
-                }  
-                if(orderResponse.notAuthorized) {               
-                    setIsAuthenticated(false);
-                    setSelectedRoute(null);
-                    setIncidence(null);
-                    setLoginIsLoading(false);
-                    setScreen('login');
-                    return;
-                }  
-                
                 if(orderResponse.error) {
-                    setLoginIsLoading(false);
+                    setIsValidatingInspection(false);
                     Services.alert.error(orderResponse.error);
                     return;
                 }
-        
-                setSelectedRoute(orderResponse);
 
-                if(screen != 'route') {
-                    setScreen('route');
-                }    
+                setOrders(orderResponse.data);
+                setIsValidatingInspection(false);
+
+                return orderResponse.data;
             } catch (error) {
+                setIsValidatingInspection(false);
                 console.log(error);
                 Services.alert.error('¡Ups! error de servidor, por favor contacte a soporte.');
             }
         }
     }
+
+    // const onRefreshOrders = async() => {
+    //     if(isAuthenticated) {
+    //         try {
+    //             const orderResponse = await Services.onGetCurrentOrder();
+
+    //             if(orderResponse.notFound) {
+    //                 setScreen('empty');
+    //                 setIsReady(true);
+    //                 setIsAuthenticated(true);
+    //                 setSelectedRoute(null);
+    //                 setIncidence(null);
+    //                 setLoginIsLoading(false);
+    //                 return;
+    //             }  
+    //             if(orderResponse.notAuthorized) {               
+    //                 setIsAuthenticated(false);
+    //                 setSelectedRoute(null);
+    //                 setIncidence(null);
+    //                 setLoginIsLoading(false);
+    //                 setScreen('login');
+    //                 return;
+    //             }  
+                
+    //             if(orderResponse.error) {
+    //                 setLoginIsLoading(false);
+    //                 Services.alert.error(orderResponse.error);
+    //                 return;
+    //             }
+        
+    //             setSelectedRoute(orderResponse);
+
+    //             if(screen != 'route') {
+    //                 setScreen('route');
+    //             }    
+    //         } catch (error) {
+    //             console.log(error);
+    //             Services.alert.error('¡Ups! error de servidor, por favor contacte a soporte.');
+    //         }
+    //     }
+    // }
 
     const checkDefaultPasswordAsync = async () => {
         try {
@@ -1470,9 +1464,18 @@ const DevApp = (props) => {
     const onInitAsync = async () => {
                 
         try {
-            const orderResponse = await Services.onGetCurrentOrder();
+            const stringUserData = await AsyncStorage
+                                                .getItem('@UserData');
 
-            if(orderResponse.notFound) {
+            const userData = stringUserData && JSON.parse(stringUserData);
+
+            if(userData) {
+                setUser(userData);
+            }
+
+            const orderResponse = await Services.onGetOrders();
+
+            if(orderResponse.notFound || !orderResponse.data || orderResponse.data.length < 1) {
                 checkDefaultPasswordAsync();
 
                 setScreen('empty');
@@ -1493,15 +1496,8 @@ const DevApp = (props) => {
                 setScreen('login');
             } else {
                 checkDefaultPasswordAsync();
-                const incidenceResponse = await Services.onGetCurrentIncidence();
                
-                if(!incidenceResponse.error) {
-                    setIncidence(incidenceResponse);
-                } else {    
-                    setIncidence(null);
-                }
-               
-                setSelectedRoute(orderResponse);
+                setOrders(orderResponse.data);
                 setScreen('route');
                 setIsReady(true);
                 setIsAuthenticated(true);
@@ -1555,6 +1551,8 @@ const DevApp = (props) => {
                 setConfig(surveyConfig);
             } else if(screen == 'route' && isAuthenticated) {
                 setConfig(routeConfig);
+            } else if(screen == 'route-detail' && isAuthenticated) {
+                setConfig(routeDetailConfig);
             } else if(screen == 'chat' && isAuthenticated) {
                 setConfig(chatConfig);
             } else if (screen == 'change-password' && isAuthenticated) {
@@ -1653,8 +1651,11 @@ const DevApp = (props) => {
     });
     const routeConfig = useRouteConfig({
         ...issueData,
+        onRefreshOrders,
+        // canGoOn,
         isReady,
         isActive: screen == 'route',
+        // binnacle: binnacle,
         issueOpen: issueOpen,
         setIssueOpen,
         incidence,
@@ -1662,28 +1663,94 @@ const DevApp = (props) => {
         setBottomContentIsLoading,
         setOrderIsChangingStatus,
         orderIsChangingStatus,
+        orders,
         issues,
+        setOrders,
         setIssues,
-        selectedRoute, 
+        selectedRoute,
         setSelectedRoute,
-        selectedItem, 
+        selectedItem,
         setSelectedItem,
-        isDialogVisible, 
+        isDialogVisible,
         setisDialogVisible,
         setIncidence,
         onSetConfig: onSetConfig,
         setScreen: setScreen,
+        screen,
         setPrevScreen: setPrevScreen,
-        onOpenMenu: () => setIsMenuOpen(true),  
+        onOpenMenu: () => setIsMenuOpen(true),
+        setOrderChatroom,
+        orderChatroom,
     });
+    const routeDetailConfig = useRouteDetailConfig({
+        ...issueData,
+        onRefreshOrders,
+        // canGoOn,
+        isReady,
+        isActive: screen == 'route-detail',
+        // binnacle: binnacle,
+        issueOpen: issueOpen,
+        setIssueOpen,
+        incidence,
+        bottomContentIsLoading,
+        setBottomContentIsLoading,
+        setOrderIsChangingStatus,
+        orderIsChangingStatus,
+        orders,
+        issues,
+        setOrders,
+        setIssues,
+        selectedRoute,
+        setSelectedRoute,
+        selectedItem,
+        setSelectedItem,
+        isDialogVisible,
+        setisDialogVisible,
+        setIncidence,
+        onSetConfig: onSetConfig,
+        setScreen: setScreen,
+        screen,
+        prevScreen,
+        setPrevScreen: setPrevScreen,
+        onOpenMenu: () => setIsMenuOpen(true),
+        setOrderChatroom,
+        orderChatroom,
+        
+    });
+    // const routeConfig = useRouteConfig({
+    //     ...issueData,
+    //     isReady,
+    //     isActive: screen == 'route',
+    //     issueOpen: issueOpen,
+    //     setIssueOpen,
+    //     incidence,
+    //     bottomContentIsLoading,
+    //     setBottomContentIsLoading,
+    //     setOrderIsChangingStatus,
+    //     orderIsChangingStatus,
+    //     issues,
+    //     setIssues,
+    //     selectedRoute, 
+    //     setSelectedRoute,
+    //     selectedItem, 
+    //     setSelectedItem,
+    //     isDialogVisible, 
+    //     setisDialogVisible,
+    //     setIncidence,
+    //     onSetConfig: onSetConfig,
+    //     setScreen: setScreen,
+    //     setPrevScreen: setPrevScreen,
+    //     onOpenMenu: () => setIsMenuOpen(true),  
+    // });
     const surveyConfig = useSurveyConfig({
         ...issueData,
+        selectedRoute,
+        setSelectedRoute,
         setHasAvailableSurvey,
         isValidatingInspection,
         setIsValidatingInspection,
         isReady,
         isActive: screen == 'survey',
-        selectedRoute,
         issueOpen: issueOpen,  
         bottomContentIsLoading,
         setBottomContentIsLoading,
@@ -1702,8 +1769,12 @@ const DevApp = (props) => {
     });
     const chatConfig = useChatConfig({
         ...issueData,
+        onRefreshOrders,
+        // canGoOn,
+        user,
         isReady,
-        isActive: screen == 'chat',   
+        isActive: screen == 'chat',
+        orders,
         issues,
         messages,
         setMessages,
@@ -1711,15 +1782,20 @@ const DevApp = (props) => {
         onSetConfig: onSetConfig,
         bottomContentIsLoading,
         setBottomContentIsLoading,
-        selectedRoute,
+        // binnacle: binnacle,
         incidence: incidence,
         issueOpen: issueOpen,
         setIssueOpen,
         setScreen: setScreen,
+        screen,
         setPrevScreen: setPrevScreen,
         prevScreen: prevScreen,
         setIncidence,
-        onOpenMenu: () => setIsMenuOpen(true),  
+        onOpenMenu: () => setIsMenuOpen(true),
+        setOrderChatroom,
+        orderChatroom,
+        selectedRoute,
+        setSelectedRoute,
     });
 
 
@@ -1795,6 +1871,9 @@ const DevApp = (props) => {
              if(data?.type == 'refresh-orders') { 
                 onRefreshOrders().then();
              }   
+             if(data?.type == 'refresh-incidences') {
+                onRefreshOrders().then();
+            }
         }
     
     }, [notification]);
@@ -1857,18 +1936,6 @@ const DevApp = (props) => {
     useEffect(() => {
         onCheckUpdates().then();
     }, []);
-
-    // useEffect(() => {
-    //     const updateEventListener = Updates.addListener((updateEvent) => {
-    //         if(updateEvent?.type == Updates.UpdateEventType.UPDATE_AVAILABLE) {
-    //             onUpdate().then();
-    //         }
-    //     });
-
-    //     return () => {
-    //         updateEventListener.remove();
-    //     }
-    // });
 
     if(!isReady || !config || isCheckingForUpdates || !featuresHasBeenLoaded) {
         return (

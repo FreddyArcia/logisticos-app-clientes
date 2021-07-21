@@ -6,7 +6,7 @@ const lineHeightToPixels = (size = 1) => { return `${14 * size}px` };
 const styles = props => `
     text-transform: uppercase;
     justify-content: center;
-    font-size: 13px;
+    font-size: 10px;
     font-family: ${variables.font.family.montserrat.bold };
     ${props.color ? `
         color: ${props.color};

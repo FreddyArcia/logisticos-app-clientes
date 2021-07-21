@@ -2,7 +2,7 @@ import applyStyle from '_utils/apply-style/index';
 import { StatusBar, Platform } from 'react-native';
 
 const styles = props => `
-    padding-top: ${((Platform.OS === 'ios') ? 10 : StatusBar.currentHeight)}px;
+   
     background-color: ${props.transparentHeader ? `transparent` : `#f5f6f7`};
     width: 100%;
     overflow: hidden;

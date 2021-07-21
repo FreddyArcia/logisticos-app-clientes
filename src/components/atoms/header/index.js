@@ -5,7 +5,7 @@ import styledDiagonal from './diagonal.style';
 import { StatusBar, Platform } from 'react-native';
 
 // 259 height total of diagonal shadow
-// 223 last white pixel in the y axis
+// 223 last white pixel in the x axis
 // 50 padding from last white pixel
 // 223 - 50 = 173
 // 173 is the measure to put action icon
@@ -61,19 +61,17 @@ const StyledDiagonalView = styledDiagonal(props => {
 
     let size = 0;
     let statusBarHeight = ((Platform.OS === 'ios') ? 0 : StatusBar.currentHeight);
-    const paddingBottom = statusBarHeight == 0 ? 0 : 30;
 
     switch(props.expandedType) {
         case 'full':
-          size = ((height - ((259 * width) / 1016)) - paddingBottom) + statusBarHeight ;  
+          size = ((height - ((259 * width) / 1016)) - 30) ;  
           break;
         case 'middle':
-          size = ((height - ((259 * width) / 1016)) / 2) - paddingBottom + statusBarHeight;
+          size = ((height - ((259 * width) / 1016)) / 2) - 30;
           break;
         case 'collapsed':
         default:
-          const shortSize = statusBarHeight == 0 ? 60 : 50 + statusBarHeight;
-          size = props.normalHeader ? shortSize : 120;    
+          size = props.normalHeader ? 50 : 120;    
           break;
     }
 

@@ -9,6 +9,7 @@ import EllipsisIcon from  "_assets/iconEllipsis.svg" ;
 import DarkCameraIcon from  "_assets/iconCameraDark.svg" ;
 import CameraIcon from  "_assets/iconCamera.svg" ;
 import AttachmentIcon from  "_assets/iconAttachment.svg" ;
+import ChatWhiteIcon from  "_assets/iconChatWhite.svg" ;
 import Icon from 'react-native-vector-icons/FontAwesome';
 
 const Component = (props) => {  
@@ -86,6 +87,14 @@ const Component = (props) => {
           {
             props.icon == "chat-active" && (
               <ActiveChatIcon 
+                height={props.height}
+                width={props.width}
+              />
+            )
+          }
+          {
+            props.icon == "chat-white" && (
+              <ChatWhiteIcon 
                 height={props.height}
                 width={props.width}
               />

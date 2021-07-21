@@ -1,6 +1,7 @@
 import applyStyle from '_utils/apply-style/index';
 
 const styles = props => `
+   
     justify-content: flex-start;
     align-items: flex-start;
     flex: 1;

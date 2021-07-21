@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, View, Text, Pressable, KeyboardAvoidingView, Platform, StatusBar} from 'react-native';
+import { SafeAreaView, View, Text, Pressable, KeyboardAvoidingView, StatusBar } from 'react-native';
 import styledContainer from './container.style';
 import styledRounded from './rounded.style';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -39,23 +39,13 @@ const Component = (props) => {
         <SafeAreaView
           style={props.style}
         >
-            {
-                Platform.OS === "ios" && (
-                    <StatusBar 
-                        hidden={true}
-                    />
-                )
-            }
-
-            <KeyboardAvoidingView
-                behavior={Platform.OS === "ios" ? "padding" : "height"}
-                style={{
-                    width: '100%',
-                    height: '100%',
-                    position: 'relative'
-                }}
-            >
-
+            
+            <StatusBar 
+                translucent={false}
+                hidden={false}
+                backgroundColor="#f5f6f7"
+                barStyle="dark-content"
+            />
             { props.prompt }
             <LinearGradient
                 // Background Linear Gradient
@@ -101,14 +91,12 @@ const Component = (props) => {
                         </Header>                    
                     )
                 }
-                { /* </KeyboardAvoidingView> */}
-                {
-                    renderActionButton()
-                }
             </LinearGradient>
        
-
-             </KeyboardAvoidingView>
+            { /* </KeyboardAvoidingView> */}
+            {
+                renderActionButton()
+            }
         </SafeAreaView>
     );
 };

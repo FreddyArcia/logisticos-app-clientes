@@ -14,6 +14,7 @@ import IssuesComponent from '_pages/issue';
 import IO from 'socket.io-client';
 import Small from '_atoms/small/index';
 import AsyncStorage from '@react-native-community/async-storage';
+import isValueEmpty from '_utils/is-value-empty/index';
 
 const ChatInput = (props) => {
     const [text, setText] = useState('');
@@ -476,22 +477,20 @@ const ActionBar = (props) => {
                 size={40}
             />
             {
-                !props.incidence && (
-                    <HeaderButton
-                        onPress={props.issueOpen ? props.onCloseIssue : props.onOpenIssue}
-                        customStyle={`
-                            margin-right: auto;
-                        `} 
-                        type={props.issueOpen ? "close" : "add" }
-                        text="novedad"
-                    />
-                )
+                <HeaderButton
+                    onPress={props.issueOpen ? props.onCloseIssue : props.onOpenIssue}
+                    customStyle={`
+                        margin-right: auto;
+                    `} 
+                    type={props.issueOpen ? "close" : "add" }
+                    text="novedad"
+                />
             }
 
             <Icon 
                 customStyle={`
                     margin-right: 15px;
-                    margin-left: ${ props.incidence ? 'auto' : '0px'};
+                    margin-left: ${  'auto' };
                 `} 
                 icon="chat-active"
                 height={30}
@@ -519,44 +518,45 @@ const useConfig = (props) => {
     const setIssueOpen = props.setIssueOpen;
     const setScreen = props.setScreen;
     const prevScreen = props.prevScreen;
-    const incidence = props.incidence;
 
     const issues = props.issues;
     const setIssues = props.setIssues;
     const messages = props.messages;
     const setMessages = props.setMessages;
 
-    useEffect(() => {
+
+    const onSetMessage = (data) => {
+        let newMessages = [...messages];
+
+        newMessages = [...[{
+            isIncoming: true,
+            message: data.message,
+            creationDate: data.creationDate,
+            ownerId: data.ownerId,
+            name: data.nombres,
+            chatroomId: data.chatroomId,
+            id: data.id,
+            tempId: null,
+            isSending: false
+        }], ...newMessages];
+
+        setMessages(newMessages);
+    }
+
+     useEffect(() => {
         let socket = null;
-
-        AsyncStorage
-                .getItem('@UserData')
-                .then((stringUserData) => {
-                    const userData = stringUserData && JSON.parse(stringUserData);
-
-                    if(incidence && incidence.chatroomId && userData)  {
-                        let query = `?ownerId=${userData.id}&chatroomId=${incidence.chatroomId}`
-                        socket = IO(`https://socket-study.herokuapp.com${query}`);     
-                        
-                        socket.on('chatroom', function(data) {
-                            console.log(data);
-                            if(data && props.isActive) {
+        console.log(props.orderChatroom, props.user);
+        if(props.orderChatroom && props.orderChatroom.chatroomId && props.user)  {
+            let query = `?ownerId=${props.user.id}&chatroomId=${props.orderChatroom.chatroomId}`
+            socket = IO(`https://socket-study.herokuapp.com${query}`);     
             
-                                let newMessages = [...[{
-                                    isIncoming: true,
-                                    message: data.message,
-                                    creationDate: data.creationDate,
-                                    ownerId: data.ownerId,
-                                    name: data.nombres,
-                                    chatroomId: data.chatroomId,
-                                    id: data.id
-                                }], ...messages];
-                        
-                                setMessages(newMessages);
-                            }
-                        });
-                    }
-                });
+            socket.on('chatroom', function(data) {
+                console.log(data);
+                if(data && props.isActive) {
+                    onSetMessage({...data});
+                }
+            });
+        }
 
 
 
@@ -590,10 +590,10 @@ const useConfig = (props) => {
 
         Services.onSendMessage({
             body: {
-                chatroomId: incidence.chatroomId,
+                chatroomId: props.orderChatroom.chatroomId,
                 message,
                 tempId
-        }}, incidence.chatroomId)
+        }}, props.orderChatroom.chatroomId)
         .catch(e => {
             let newMessages = [...tempArray];
             newMessages = newMessages.map(item => {
@@ -692,10 +692,10 @@ const useConfig = (props) => {
     };
 
     const onInit = async () => {
-        if(incidence) {
+        if(props.orderChatroom) {
             try {
                 props.setBottomContentIsLoading(true);
-                const messagesResponse = await Services.onGetMessages(incidence?.chatroomId);
+                const messagesResponse = await Services.onGetMessages(props.orderChatroom?.chatroomId);
     
                 if(messagesResponse.error) {
                     props.setBottomContentIsLoading(false);
@@ -719,7 +719,7 @@ const useConfig = (props) => {
         if(props.isActive) {
             onInit().then();
         }
-    }, [props.isActive, incidence]);
+    }, [props.isActive, props.orderChatroom]);
 
     useEffect(() => {
         if(issueOpen) {
@@ -734,7 +734,10 @@ const useConfig = (props) => {
     };
 
     const onBack = () => {
-        setScreen(prevScreen || 'route');
+        if(prevScreen == 'route-detail') {
+            props.setSelectedRoute(props.selectedRoute)
+        }
+        setScreen(prevScreen);
     };
 
     const onCloseIssue = () => {
@@ -745,7 +748,7 @@ const useConfig = (props) => {
         normalHeader: props.issueOpen ? false : true,
         bottomFadeOut: true,
         prompt: null,
-        actionButton: props.incidence ? (
+        actionButton: !isValueEmpty(props.orderChatroom?.incidences) ? (
             <ChatInput
                 onSelectImage={onSelectImage}
                 onSelectFile={onSelectFile}
@@ -798,8 +801,7 @@ const useConfig = (props) => {
         ) : null,
         expanded: props.issueOpen ? true : false,
         backgroundColor: null,
-        headerExpandedType: props.issueOpen ? "full" : "collapsed",
-        shouldUseKeyboardAvoidingView: true,
+        headerExpandedType: props.issueOpen ? "full" : "collapsed"
     }
 }
 

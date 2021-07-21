@@ -279,7 +279,8 @@ const useConfig = (props) => {
             props.setIsValidatingInspection(true);
             const postInspectionResponse = await Services.onPostSurvey({
                 body: {
-                    answers: answers
+                    answers: answers,
+                    orderId: props.selectedRoute.id
                 }
             });
     
@@ -291,7 +292,11 @@ const useConfig = (props) => {
     
             props.setIsValidatingInspection(false);
             props.setHasAvailableSurvey(false);
-            setScreen('empty'); 
+            props.setSelectedRoute({
+                ...props.selectedRoute,
+                hasAvailableSurvey: false
+            })
+            setScreen('route-detail'); 
         } catch(error) {
             props.setIsValidatingInspection(false);
             console.log(error);
