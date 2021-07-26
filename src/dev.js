@@ -1295,7 +1295,7 @@ const DevApp = (props) => {
 
             const orderResponse = await Services.onGetOrders();
 
-            if(orderResponse.notFound || !orderResponse.data || orderResponse.data.length < 1) {
+            if(orderResponse.notFound) {
                 setScreen('empty');
                 setIsReady(true);
                 setIsAuthenticated(true);
@@ -1313,6 +1313,17 @@ const DevApp = (props) => {
             if(orderResponse.error) {
                 setLoginIsLoading(false);
                 Services.alert.error(orderResponse.error);
+                return;
+            }
+            
+            if(!orderResponse.data || orderResponse.data.length < 1) {
+                checkDefaultPasswordAsync();
+                setScreen('empty');
+                setIsReady(true);
+                setIsAuthenticated(true);
+                setSelectedRoute(null);
+                setIncidence(null);
+
                 return;
             }
     
@@ -1484,10 +1495,10 @@ const DevApp = (props) => {
             }
 
             const orderResponse = await Services.onGetOrders();
+            console.log(orderResponse);
 
-            if(orderResponse.notFound || !orderResponse.data || orderResponse.data.length < 1) {
+            if(orderResponse.notFound) {
                 checkDefaultPasswordAsync();
-
                 setScreen('empty');
                 setIsReady(true);
                 setIsAuthenticated(true);
@@ -1504,6 +1515,13 @@ const DevApp = (props) => {
                 setSelectedRoute(null);
                 setIncidence(null);
                 setScreen('login');
+            } else if(!orderResponse.data || orderResponse.data.length < 1) {
+                checkDefaultPasswordAsync();
+                setScreen('empty');
+                setIsReady(true);
+                setIsAuthenticated(true);
+                setSelectedRoute(null);
+                setIncidence(null);
             } else {
                 checkDefaultPasswordAsync();
                
