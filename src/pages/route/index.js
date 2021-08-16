@@ -13,6 +13,7 @@ import RouteList from '_atoms/route-draggable-list/index';
 import Dialog from "react-native-dialog";
 import Services from '_services/catalog';
 import IssuesComponent from '_pages/issue';
+import isValueEmpty from '_utils/is-value-empty/index';
 
 const formatNumber = (number, template = "000") => {
     const stringNumber = number.toString();
@@ -181,6 +182,7 @@ const ActionBar = (props) => {
             }}
         >
             {
+                (props.orders?.findIndex(order => order.status == 4 && isValueEmpty(order.incidences)) > -1) && 
                 (
                     <HeaderButton
                         onPress={props.issueOpen ? props.onCloseIssue : props.onOpenIssue}

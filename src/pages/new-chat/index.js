@@ -476,15 +476,18 @@ const ActionBar = (props) => {
                 icon="left"
                 size={40}
             />
+
             {
-                <HeaderButton
-                    onPress={props.issueOpen ? props.onCloseIssue : props.onOpenIssue}
-                    customStyle={`
-                        margin-right: auto;
-                    `} 
-                    type={props.issueOpen ? "close" : "add" }
-                    text="novedad"
-                />
+                (props.orders?.findIndex(order => order.status == 4 && isValueEmpty(order.incidences)) > -1) && (
+                    <HeaderButton
+                        onPress={props.issueOpen ? props.onCloseIssue : props.onOpenIssue}
+                        customStyle={`
+                            margin-right: auto;
+                        `} 
+                        type={props.issueOpen ? "close" : "add" }
+                        text="novedad"
+                    />
+                )
             }
 
             <Icon 

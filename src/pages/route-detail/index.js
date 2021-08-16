@@ -126,18 +126,6 @@ const BottomContent = (props) => {
                     size={25}
                     number={formatNumber(selectedRoute?.displayOrder || 0)}
                 />
-                <Small
-                    onPress={() => onPress(selectedRoute)}
-                    color="#ffa600"
-                    size={3}
-                    bold
-                    customStyle={`
-                        margin-left: auto;
-                        text-decoration: underline;
-                    `}
-                >
-                    CAMBIAR POSICIÓN
-                </Small>
             </View>   
         ),
         (
@@ -367,6 +355,7 @@ const ActionBar = (props) => {
             }}
         >
             {
+                (props.orders?.findIndex(order => order.status == 4 && isValueEmpty(order.incidences)) > -1) && (
                     <HeaderButton
                         onPress={props.issueOpen ? props.onCloseIssue : props.onOpenIssue}
                         customStyle={`
@@ -375,6 +364,7 @@ const ActionBar = (props) => {
                         type={props.issueOpen ? "close" : "add" }
                         text="novedad"
                     />
+                )
             }
             {
                 props.selectedRoute?.chatroomId && (

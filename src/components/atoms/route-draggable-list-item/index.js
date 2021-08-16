@@ -154,7 +154,12 @@ const Component = (props) => {
                 }
 
                 <View
-                   style={{height: '100%', width: 3, backgroundColor: isValueEmpty(props.incidences) ? "#f6c23e" : "#ef2c58" }}
+                   style={{
+                     height: '100%', 
+                     width: 3,                      
+                     backgroundColor: props.status == orderStatus.DELIVERED ?  
+                                                                    '#61d9ad' : isValueEmpty(props.incidences) ? 
+                                                                    "#f6c23e" : "#ef2c58" }}
                 >
 
                 </View>
