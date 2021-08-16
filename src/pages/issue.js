@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'; 
-import { View, ActivityIndicator } from 'react-native';
+import { View, ActivityIndicator, Platform } from 'react-native';
 import Button from '_atoms/button/index';
 import Heading from '_atoms/heading/index';
 import LabeledInput from '_atoms/labeled-input/index';
@@ -102,7 +102,7 @@ const IssuesComponent = (props) => {
                 }
             });  
         }
-        console.log(pickedItem?.value?.id, "pickedItem?.value?.id")
+        
         const postIncidenceResponse = await Services.onPostIncidence({
             body: {
                 value: text.value,
@@ -159,7 +159,7 @@ const IssuesComponent = (props) => {
                             { latestBranch ? latestBranch.title : '¡Cuéntanos que ocurre!' }
                         </Heading>
                         {
-                            (props.issues && !fields) && (
+                            (!fields) && (
                                 <>
                                 {
                                     props.isIssuesLoading ? (
@@ -169,14 +169,20 @@ const IssuesComponent = (props) => {
                                             color="#73cd28"
                                         />
                                     ) : (
-                                        <IssueCategoryList 
-                                            onSelect={onSelect}
-                                            items={props.issues}
-                                        />
+                                        <>
+                                            {
+                                                props.issues && (
+                                                    <IssueCategoryList 
+                                                        onSelect={onSelect}
+                                                        items={props.issues}
+                                                    />
+                                                )
+                                            }
+                                        </>
                                     )
                                 }
                                 </>
-                            )
+                            ) 
                         }
                         {
                             (fields) && (
@@ -188,6 +194,8 @@ const IssuesComponent = (props) => {
                                                 value={field.value}
                                                 items={field.items}
                                                 selectPlaceholder={field.placeholder}
+                                                secureTextEntry={Platform.OS == "ios" ? false : true}
+                                                keyboardType={Platform.OS == "ios" ? null : "visible-password" }
                                                 onSelectItem={(item) => {
                                                     setFields(fields.map((subfield) => {
                                                         if(subfield.id == field.id) {

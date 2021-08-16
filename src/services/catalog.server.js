@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import * as FileSystem from 'expo-file-system';
 import { Alert  } from 'react-native';
 
-const host = "https://staging.myroutetracking.com";
+const host = "https://dev.myroutetracking.com";
 
 const error = (message) => {
     Alert.alert('Error', message, [
