@@ -1,9 +1,17 @@
 import AsyncStorage from '@react-native-community/async-storage';
 import * as FileSystem from 'expo-file-system';
 import { Alert  } from 'react-native';
+import * as Updates from 'expo-updates';
 
-const host = "https://dev.myroutetracking.com";
-
+let host;
+if (Updates.releaseChannel.startsWith('prod')) {
+    host = "https://myroutetracking.com"
+} else if (Updates.releaseChannel.startsWith('staging')) {
+    host = "https://staging.myroutetracking.com";
+} else {
+    host = "https://dev.myroutetracking.com";
+    //host = "https://myroutetracking.arciait.com";
+}
 const error = (message) => {
     Alert.alert('Error', message, [
         {
