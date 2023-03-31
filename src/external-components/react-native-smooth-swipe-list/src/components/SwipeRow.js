@@ -5,7 +5,6 @@ import {
     View,
     Animated,
     Easing,
-    ViewPropTypes
 } from 'react-native';
 
 import createReactClass from 'create-react-class';
@@ -43,12 +42,12 @@ const defaultSubViewOptions = {
 const SwipeRow = createReactClass({
 
     propTypes: {
-        style: ViewPropTypes.style,
+        style: PropTypes.oneOfType([PropTypes.object, PropTypes.number]),
         id: PropTypes.oneOfType([
             PropTypes.number,
             PropTypes.string
         ]).isRequired,
-        rowViewStyle: ViewPropTypes.style,
+        rowViewStyle: PropTypes.oneOfType([PropTypes.object, PropTypes.number]),
         gestureTensionParams: PropTypes.shape({
             threshold: PropTypes.number,
             stretch: PropTypes.number,

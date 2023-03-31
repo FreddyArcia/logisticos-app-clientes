@@ -1,15 +1,15 @@
 import { Alert, Platform } from 'react-native';
-import * as Permissions from 'expo-permissions';
 import * as Notifications from 'expo-notifications';
+import * as Device from 'expo-device';
 import Constants from 'expo-constants';
-
 const registerForPushNotificationsAsync = async () => {
   let token;
-  if (Constants.isDevice) {
-    const { status: existingStatus } = await Permissions.getAsync(Permissions.NOTIFICATIONS);
+  const projectId = Constants.expoConfig.extra.eas.projectId;
+  if (Device.isDevice) {
+    const { status: existingStatus } = await Notifications.getPermissionsAsync();
     let finalStatus = existingStatus;
     if (existingStatus !== 'granted') {
-      const { status } = await Permissions.askAsync(Permissions.NOTIFICATIONS);
+      const { status } = await Notifications.requestPermissionsAsync();
       finalStatus = status;
     }
     if (finalStatus !== 'granted') {
@@ -17,7 +17,7 @@ const registerForPushNotificationsAsync = async () => {
       .alert('Error obteniendo el token para notificaciones push.');  
       return;
     }
-    token = (await Notifications.getExpoPushTokenAsync()).data;
+    token = (await Notifications.getExpoPushTokenAsync(projectId)).data;
     console.log(token);
   } else {
     Alert
@@ -25,7 +25,7 @@ const registerForPushNotificationsAsync = async () => {
   }
 
   if (Platform.OS === 'android') {
-    Notifications.setNotificationChannelAsync('default', {
+    await Notifications.setNotificationChannelAsync('default', {
       name: 'default',
       importance: Notifications.AndroidImportance.MAX,
       vibrationPattern: [0, 250, 250, 250],

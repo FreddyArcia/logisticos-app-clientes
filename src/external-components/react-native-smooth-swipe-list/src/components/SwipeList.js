@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import PropTypes from 'prop-types';
-import { StyleSheet, View, ListView, ScrollView, ViewPropTypes, FlatList, TouchableOpacity } from 'react-native';
+import { StyleSheet, View, ListView, ScrollView,  FlatList, TouchableOpacity } from 'react-native';
 import createReactClass from 'create-react-class';
 import shallowCompare from 'react-addons-shallow-compare';
 import reduce from 'lodash/reduce';
@@ -38,8 +38,8 @@ const SwipeList = createReactClass({
                 }
             }
         },
-        style: ViewPropTypes.style,
-        rowStyle: ViewPropTypes.style,
+        style: PropTypes.oneOfType([PropTypes.object, PropTypes.number]),
+        rowStyle: PropTypes.oneOfType([PropTypes.object, PropTypes.number]),
         scrollEnabled: PropTypes.bool,
         onScrollStateChange: PropTypes.func,
         gestureTensionParams: PropTypes.shape({

@@ -1,9 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Alert, Platform } from 'react-native';
-import * as Permissions from 'expo-permissions';
 import * as Notifications from 'expo-notifications';
-// import { Notifications } from 'expo';
-import Constants from 'expo-constants';
 import { default as registerForPushNotificationsAsync } from '../register-device/index';
 
 
@@ -24,9 +20,9 @@ const usePushNotification = () => {
     const responseListener = useRef();
   
     useEffect(() => {
-      registerForPushNotificationsAsync().then(token => {setPushToken(token);  console.log("Entra en el token");});
+      registerForPushNotificationsAsync().then(token => {setPushToken(token); });
       
-      console.log('Is enter here');
+
       /*
       notificationListener.current = Notifications.addListener(data => {
         if(data.origin == "selected") {
