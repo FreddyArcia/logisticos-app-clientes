@@ -1,8 +1,7 @@
 import { registerRootComponent } from 'expo';
 import React from 'react'; 
 import { useFonts } from 'expo-font';
-import AppLoading from 'expo-app-loading';
-import DevApp from './dev';
+import DevApp from './src/dev';
 
 const App = () => {
     let [fontsLoaded, error] = useFonts({

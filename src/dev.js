@@ -28,7 +28,7 @@ import useRouteDetailConfig from '_pages/route-detail/index';
 import useSurveyConfig from '_pages/survey/index';
 import useChatConfig from '_pages/new-chat/index';
 import Services from '_services/catalog';
-import AsyncStorage from '@react-native-community/async-storage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { registerForPushNotificationsAsync, usePushNotification  } from '_utils';
 import * as Updates from 'expo-updates';
 

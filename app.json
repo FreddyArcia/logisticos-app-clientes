@@ -9,7 +9,7 @@
       "web"
     ],
     "version": "1.0.0",
-    "orientation": "portrait", 
+    "orientation": "portrait",
     "updates": {
       "fallbackToCacheTimeout": 0
     },
@@ -23,15 +23,14 @@
     "ios": {
       "bundleIdentifier": "com.myroutetrackingcustomer.co",
       "supportsTablet": true,
-      "icon":  "./src/assets/icon-square-ios.png",
+      "icon": "./src/assets/icon-square-ios.png",
       "googleServicesFile": "./GoogleService-Info.plist",
-      "config" : {
-        "usesNonExemptEncryption": false,  
+      "config": {
+        "usesNonExemptEncryption": false,
         "googleMapsApiKey": "AIzaSyAZUC6XopZiQxUS7HOui4gXUQZL2c3hhEc"
       }
     },
     "android": {
-      "useNextNotificationsApi": true,
       "package": "com.myroutetrackingcustomer.co",
       "versionCode": 1,
       "icon": "./src/assets/icon-square.png",
@@ -54,6 +53,12 @@
         "ttf",
         "otf"
       ]
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "25d49d9f-b705-476a-a35a-fbaa89d778c9"
+      }
+    },
+    "owner": "luisd1500"
   }
 }

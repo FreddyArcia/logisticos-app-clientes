@@ -2,18 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, Pressable, ActivityIndicator  } from 'react-native';
 import CircleButton from '_atoms/circle-button/index';
 import HeaderButton from '_atoms/header-button/index';
-import TopRoundedView from '_atoms/top-rounded-view/index';
 import Image from '_atoms/image/index';
 import Icon from '_atoms/icon/index';
 import Input from '_atoms/input/index';
-import IssueCategoryList from '_atoms/issue-category-list/index';
-import Heading from '_atoms/heading/index';
-import LabeledInput from '_atoms/labeled-input/index';
 import Services from '_services/catalog';
 import IssuesComponent from '_pages/issue';
 import IO from 'socket.io-client';
 import Small from '_atoms/small/index';
-import AsyncStorage from '@react-native-community/async-storage';
 import isValueEmpty from '_utils/is-value-empty/index';
 
 const ChatInput = (props) => {

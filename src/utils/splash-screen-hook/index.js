@@ -1,7 +1,7 @@
 import { SplashScreen } from 'expo';
 import React, { useState, useEffect } from 'react';
 import { ProfileService } from '_services';
-import AsyncStorage from '@react-native-community/async-storage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const useSplashScreen = (setIsStepperComplete, dispatch) => {
     const [isReady, setIsReady] = useState(false);

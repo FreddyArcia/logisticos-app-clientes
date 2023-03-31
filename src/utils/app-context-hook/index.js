@@ -1,6 +1,6 @@
 import React, { useReducer, useMemo } from 'react';
 import { LoginService, ShoppingCartService } from '_services';
-import AsyncStorage from '@react-native-community/async-storage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const useAppContext = (setIsStepperComplete) => {
     const [state, dispatch] = useReducer(
