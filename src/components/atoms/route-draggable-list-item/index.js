@@ -12,7 +12,7 @@ import SwipeableItem from '../../../external-components/react-native-swipeable-i
 
 import ReAnimated from 'react-native-reanimated';
 
-const formatNumber = (number, template = "000") => {
+const formatNumber = (number, template = "00") => {
   const stringNumber = number.toString();
   return template.substr(0, template.length - stringNumber.length) + stringNumber;
 }
@@ -157,7 +157,7 @@ const Component = (props) => {
                    style={{
                      height: '100%', 
                      width: 3,                      
-                     backgroundColor: props.status == orderStatus.DELIVERED ?  
+                     backgroundColor: props.status === orderStatus.DELIVERED ?
                                                                     '#61d9ad' : isValueEmpty(props.incidences) ? 
                                                                     "#f6c23e" : "#ef2c58" }}
                 >
@@ -266,15 +266,6 @@ const MemoizedComponent = React.memo(StyledComponent, (prev, next) => {
 const UltimateComponent = ({ item, index, drag, isActive, onView, onPress }) => {
 
   console.log('is re render order-draggable-item: ', item.id);
-
-  // return (
-  //   <StyledComponent 
-  //     {...item} 
-  //     displayOrder={index}
-  //     // open={!!openDirection} 
-  //     // percentOpen={percentOpen}
-  //   /> 
-  // )
 
   return (
     <SwipeableItem

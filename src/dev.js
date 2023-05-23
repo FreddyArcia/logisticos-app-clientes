@@ -1224,38 +1224,7 @@ const DevApp = (props) => {
         .start();
       };
     
-    const keyboardDidHide = (event) => {
-       
-        Animated.parallel([
-            Animated.timing(opacityAnim, {  
-                duration: event.duration,
-                toValue: 1,
-                useNativeDriver: false
-            }),             
-            Animated.timing(topAnim, {
-                duration: event.duration,
-                toValue: 0,
-                useNativeDriver: false
-            }),
-            Animated.timing(iosMarginBottomAnim, {
-                duration: event.duration,
-                toValue: 40,
-                useNativeDriver: false
-            }),
-        ])
-        .start();
-      };
 
-    useEffect(() => {
-        Keyboard.addListener("keyboardDidShow", keyboardDidShow);
-        Keyboard.addListener("keyboardDidHide", keyboardDidHide);
-    
-        // cleanup function
-        return () => {
-          Keyboard.removeListener("keyboardDidShow", keyboardDidShow);
-          Keyboard.removeListener("keyboardDidHide", keyboardDidHide);
-        };
-    }, []);
 
     const onLogin = async ({username, password}) => {
         try {
@@ -1278,17 +1247,22 @@ const DevApp = (props) => {
             const loginResponse = await Services.onLogin({ username, password });
             console.log(loginResponse, 'loginResponse');
 
-            if(loginResponse.notFound) {
+            if (loginResponse.alreadyAuthenticaded) {
                 setLoginIsLoading(false);
-                Services.alert.error('Usuario no registrado');
+                await Services.alert.error(loginResponse.error || 'El usuario ya ha iniciado sesión');
                 return;
-            } 
+            }
+            if (loginResponse.notFound) {
+                setLoginIsLoading(false);
+                await Services.alert.error(loginResponse.error || 'Usuario no registrado');
+                return;
+            }
 
-            if(loginResponse.notAuthorized) {
+            if (loginResponse.notAuthorized) {
                 setLoginIsLoading(false);
-                Services.alert.error(loginResponse.error);
+                await Services.alert.error(loginResponse.error);
                 return;
-            } 
+            }
             
             setUser(loginResponse);
             checkDefaultPasswordAsync();
@@ -1941,6 +1915,7 @@ const DevApp = (props) => {
             cancelable: false
         });
     }
+
 
     const onCheckUpdates = async() => {
         if(__DEV__) {

@@ -11,7 +11,8 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "updates": {
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/25d49d9f-b705-476a-a35a-fbaa89d778c9"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -24,11 +25,7 @@
       "bundleIdentifier": "com.myroutetrackingcustomer.co",
       "supportsTablet": true,
       "icon": "./src/assets/icon-square-ios.png",
-      "googleServicesFile": "./GoogleService-Info.plist",
-      "config": {
-        "usesNonExemptEncryption": false,
-        "googleMapsApiKey": "AIzaSyAZUC6XopZiQxUS7HOui4gXUQZL2c3hhEc"
-      }
+      "googleServicesFile": "./GoogleService-Info.plist"
     },
     "android": {
       "package": "com.myroutetrackingcustomer.co",
@@ -54,11 +51,15 @@
         "otf"
       ]
     },
+    "description": "",
     "extra": {
       "eas": {
         "projectId": "25d49d9f-b705-476a-a35a-fbaa89d778c9"
       }
     },
-    "owner": "luisd1500"
+    "owner": "luisd1500",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    }
   }
 }

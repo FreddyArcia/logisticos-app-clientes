@@ -11,6 +11,7 @@ import Sheet from '_atoms/sheet/index';
 import Dialog from "react-native-dialog";
 import Services from '_services/catalog';
 import IssuesComponent from '_pages/issue';
+import isValueEmpty from '_utils/is-value-empty/index';
 
 const formatNumber = (number, template = "000") => {
     const stringNumber = number.toString();

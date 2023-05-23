@@ -10,7 +10,6 @@ if (Updates.releaseChannel.startsWith('prod')) {
     host = "https://staging.myroutetracking.com";
 } else {
     host = "https://dev.myroutetracking.com";
-    //host = "https://myroutetracking.arciait.com";
 }
 const error = (message) => {
     Alert.alert('Error', message, [
@@ -22,10 +21,11 @@ const error = (message) => {
     })
 }
 
-const info = (message) => {
+const info = (message, onPress) => {
     Alert.alert('Info', message, [
         {
-            text: 'ok'
+            text: 'ok',
+            onPress: onPress ? onPress : null
         }
     ], {
         cancelable: true
@@ -36,7 +36,7 @@ const success = (message, onPress) => {
     Alert.alert('Exito', message, [
         {
             text: 'ok',
-            onPress : onPress ? onPress : null
+            onPress: onPress ? onPress : null
         }
     ], {
         cancelable: true
@@ -47,11 +47,11 @@ const prompt = (message, {onDone, onCancel}) => {
     Alert.alert('Info', message, [
         {
             text: 'sí',
-            onPress : onDone
+            onPress: onDone
         },
         {
             text: 'no',
-            onPress : onCancel
+            onPress: onCancel
         }
     ], {
         cancelable: true
@@ -67,11 +67,14 @@ const getUserData = async () => {
 
 const mapError = async (error) => {
     const response = {
-        code: 'NOT_FOUND',
+        code: error.code || 'NOT_FOUND',
         error: error.error
     };
 
-    switch(error.code) {
+    switch (error.code) {
+        case 'ALREADY_LOGGED_IN':
+            response.alreadyAuthenticaded = true;
+            break;
         case 'NOT_FOUND':
             response.notFound = true;
             break;

@@ -26,11 +26,11 @@ const Example = (props) => {
   const onView = (item, index) => props.onView(item, index);
 
   const renderItem = useCallback(
-    ({ item, index, drag, isActive }) => <RouteDraggableListItem 
+    ({ item, getIndex, drag, isActive }) => <RouteDraggableListItem
                                             onPress={onPress}
                                             onView={onView}
                                             item={item}
-                                            index={index}
+                                            index={getIndex()}
                                             drag={drag}
                                             isActive={isActive}
                                         />,

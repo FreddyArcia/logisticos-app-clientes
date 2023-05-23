@@ -43,7 +43,7 @@ const Chatroom = ({ route, navigation }) => {
 
         return () => {
             if(socket) {
-                socket.emit('disconnect', () => {});
+                socket.disconnect();
                 socket.off();
             }
         }

@@ -546,7 +546,7 @@ const useConfig = (props) => {
         console.log(props.orderChatroom, props.user);
         if(props.orderChatroom && props.orderChatroom.chatroomId && props.user)  {
             let query = `?ownerId=${props.user.id}&chatroomId=${props.orderChatroom.chatroomId}`
-            socket = IO(`https://socket-study.herokuapp.com${query}`);     
+            socket = IO(`https://socket.myroutetracking.com${query}`);
             
             socket.on('chatroom', function(data) {
                 console.log(data);
@@ -560,7 +560,7 @@ const useConfig = (props) => {
 
         return () => {
             if(socket) {
-                socket.emit('disconnect', () => {});
+                socket.disconnect();
                 socket.off();
             }
         }
