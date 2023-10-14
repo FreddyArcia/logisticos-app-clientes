@@ -230,7 +230,7 @@ const ChangePasswordBottomContent = (props) => {
         } catch(error) {
             setIsLoading(false);
             console.log(error);
-            Services.alert.error('¡Ups! error de servidor, por favor contacte a soporte.');
+            Services.alert.error('¡Ups! error de servidor, por favor jcontacte a soporte.');
         }
     } 
 
@@ -1340,7 +1340,7 @@ const DevApp = (props) => {
             try {
                 if(screen == 'chat') {
                     setIsValidatingInspection(true);
-                    const messagesResponse = await Services.onGetMessages(incidence?.chatroomId);
+                    const messagesResponse = await Services.onGetMessages(orderChatroom?.chatroomId);
         
                      if(messagesResponse.error) {
                         setIsValidatingInspection(false);
@@ -1351,7 +1351,7 @@ const DevApp = (props) => {
                     setMessages(messagesResponse.data);    
                     setIsValidatingInspection(false); 
                 }
-    
+
     
             } catch (error) {
                 setIsValidatingInspection(false); 
