@@ -4,7 +4,7 @@ const styles = props => `
     border-radius: 10px;
     overflow: hidden;
     width: 100%;
-    max-height: 170px;
+    min-height: 170px;
 
     ${props.customStyle};
 `;
